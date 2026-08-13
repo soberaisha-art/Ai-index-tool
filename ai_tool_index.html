@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Tool Index</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F1720;
+    --panel:#151F2B;
+    --card:#1A2531;
+    --hair:#2A3644;
+    --bone:#ECEEF1;
+    --fog:#8A96A3;
+    --dim:#5C6773;
+    --cyan:#4FD1C5;
+    --cyan-dim:#2C4A47;
+    --amber:#E8A33D;
+    --amber-dim:#4A3A1F;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--ink);
+    color:var(--bone);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:56px 32px 80px;}
+
+  /* header */
+  .masthead{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    border-bottom:1px solid var(--hair);
+    padding-bottom:28px;
+    margin-bottom:36px;
+    flex-wrap:wrap;
+    gap:20px;
+  }
+  .masthead-left .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    color:var(--cyan);
+    text-transform:uppercase;
+    margin:0 0 10px;
+  }
+  h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:40px;
+    line-height:1.1;
+    margin:0 0 10px;
+    letter-spacing:-0.01em;
+  }
+  .masthead-left p{
+    color:var(--fog);
+    font-size:15px;
+    margin:0;
+    max-width:480px;
+    line-height:1.55;
+  }
+  .count-block{
+    font-family:'IBM Plex Mono',monospace;
+    text-align:right;
+  }
+  .count-block .num{
+    font-size:34px;
+    color:var(--bone);
+    font-weight:500;
+    display:block;
+    line-height:1;
+  }
+  .count-block .lbl{
+    font-size:11px;
+    color:var(--dim);
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+  }
+
+  /* controls */
+  .controls{
+    display:flex;
+    gap:14px;
+    margin-bottom:28px;
+    flex-wrap:wrap;
+    align-items:center;
+  }
+  .search-box{
+    flex:1;
+    min-width:220px;
+    position:relative;
+  }
+  .search-box input{
+    width:100%;
+    background:var(--panel);
+    border:1px solid var(--hair);
+    color:var(--bone);
+    font-family:'Inter',sans-serif;
+    font-size:14px;
+    padding:12px 14px 12px 38px;
+    border-radius:6px;
+    outline:none;
+    transition:border-color .15s;
+  }
+  .search-box input:focus{border-color:var(--cyan);}
+  .search-box input::placeholder{color:var(--dim);}
+  .search-box svg{
+    position:absolute;
+    left:13px;top:50%;
+    transform:translateY(-50%);
+    stroke:var(--dim);
+    pointer-events:none;
+  }
+  .sort-select{
+    background:var(--panel);
+    border:1px solid var(--hair);
+    color:var(--bone);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    padding:11px 14px;
+    border-radius:6px;
+    outline:none;
+    cursor:pointer;
+  }
+
+  /* category chips */
+  .chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:40px;
+  }
+  .chip{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.03em;
+    padding:7px 13px;
+    border-radius:20px;
+    border:1px solid var(--hair);
+    background:transparent;
+    color:var(--fog);
+    cursor:pointer;
+    transition:all .12s;
+    white-space:nowrap;
+  }
+  .chip:hover{border-color:var(--dim); color:var(--bone);}
+  .chip.active{
+    background:var(--cyan);
+    border-color:var(--cyan);
+    color:#082421;
+    font-weight:500;
+  }
+
+  /* grid */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(272px, 1fr));
+    gap:14px;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--hair);
+    border-radius:10px;
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    transition:border-color .15s, transform .15s;
+  }
+  .card:hover{
+    border-color:var(--dim);
+    transform:translateY(-2px);
+  }
+  .card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:10px;
+  }
+  .id-badge{
+    width:38px;height:38px;
+    border-radius:8px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:14px;
+    flex-shrink:0;
+  }
+  .tool-name{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:17px;
+    font-weight:600;
+    margin:0 0 3px;
+    line-height:1.2;
+  }
+  .tool-maker{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--dim);
+    letter-spacing:0.02em;
+  }
+  .tag-row{
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+  }
+  .cat-tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    padding:3px 9px;
+    border-radius:4px;
+  }
+  .desc{
+    color:var(--fog);
+    font-size:13.5px;
+    line-height:1.6;
+    margin:0;
+    flex-grow:1;
+  }
+  .card-foot{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-top:1px solid var(--hair);
+    padding-top:12px;
+    margin-top:2px;
+  }
+  .strength{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    color:var(--amber);
+  }
+  .visit-link{
+    font-family:'Inter',sans-serif;
+    font-size:12.5px;
+    font-weight:500;
+    color:var(--cyan);
+    text-decoration:none;
+    display:flex;
+    align-items:center;
+    gap:4px;
+  }
+  .visit-link:hover{text-decoration:underline;}
+
+  .empty-state{
+    text-align:center;
+    padding:80px 20px;
+    color:var(--dim);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    display:none;
+  }
+
+  @media (max-width:600px){
+    .wrap{padding:36px 18px 60px;}
+    h1{font-size:30px;}
+    .masthead{flex-direction:column; align-items:flex-start;}
+    .count-block{text-align:left;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="masthead">
+    <div class="masthead-left">
+      <p class="eyebrow">Field index — updated Jul 2026</p>
+      <h1>AI tool index</h1>
+      <p>A working catalog of AI tools worth knowing, sorted by what they're actually for. Search, filter by category, or browse.</p>
+    </div>
+    <div class="count-block">
+      <span class="num" id="resultCount">24</span>
+      <span class="lbl">tools listed</span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="search-box">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="searchInput" placeholder="Search by name, maker, or task…">
+    </div>
+    <select class="sort-select" id="sortSelect">
+      <option value="default">Sort: category</option>
+      <option value="name">Sort: name A–Z</option>
+      <option value="maker">Sort: maker</option>
+    </select>
+  </div>
+
+  <div class="chips" id="chipRow"></div>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty-state" id="emptyState">No tools match that search. Try a different term or category.</div>
+
+</div>
+
+<script>
+const CATS = {
+  writing:  {label:"Writing & chat", color:"#4FD1C5", dim:"#2C4A47"},
+  coding:   {label:"Coding",         color:"#7F9CF5", dim:"#2A3454"},
+  image:    {label:"Image",          color:"#E8A33D", dim:"#4A3A1F"},
+  video:    {label:"Video",          color:"#F0839B", dim:"#4A2A34"},
+  audio:    {label:"Audio & music",  color:"#9F7FE8", dim:"#332A4A"},
+  work:     {label:"Productivity",   color:"#7ED08C", dim:"#26402C"}
+};
+
+const TOOLS = [
+  {name:"Claude", maker:"Anthropic", cat:"writing", desc:"A conversational assistant built for careful reasoning, long documents, and coding help, with a strong focus on following nuanced instructions.", strength:"Reasoning & writing", url:"https://claude.ai"},
+  {name:"ChatGPT", maker:"OpenAI", cat:"writing", desc:"General-purpose chat assistant for drafting, brainstorming, research, and everyday Q&A, with voice and image features built in.", strength:"General purpose", url:"https://chatgpt.com"},
+  {name:"Gemini", maker:"Google", cat:"writing", desc:"Chat assistant woven into Google's ecosystem, pulling in search, Docs, and Gmail context for everyday tasks.", strength:"Google integration", url:"https://gemini.google.com"},
+  {name:"Perplexity", maker:"Perplexity AI", cat:"writing", desc:"An answer engine that pairs live web search with cited, summarized responses rather than a blank chat box.", strength:"Cited web answers", url:"https://perplexity.ai"},
+
+  {name:"Claude Code", maker:"Anthropic", cat:"coding", desc:"A command-line agent that reads, edits, and runs code across a whole project, handling multi-file changes autonomously.", strength:"Agentic coding", url:"https://claude.com/claude-code"},
+  {name:"GitHub Copilot", maker:"GitHub", cat:"coding", desc:"Inline code completion and chat built directly into popular editors, suggesting whole functions as you type.", strength:"Editor autocomplete", url:"https://github.com/features/copilot"},
+  {name:"Cursor", maker:"Anysphere", cat:"coding", desc:"A code editor rebuilt around AI from the ground up, with project-wide chat, inline edits, and agent mode.", strength:"AI-native editor", url:"https://cursor.com"},
+  {name:"Replit Agent", maker:"Replit", cat:"coding", desc:"Describes an app in plain language and has it scaffolded, built, and deployed inside the browser.", strength:"Idea to deployed app", url:"https://replit.com"},
+
+  {name:"Midjourney", maker:"Midjourney Inc.", cat:"image", desc:"Text-to-image generation known for painterly, highly stylized output, run mostly through Discord or its web app.", strength:"Stylized art direction", url:"https://midjourney.com"},
+  {name:"DALL-E", maker:"OpenAI", cat:"image", desc:"Image generator built into ChatGPT, good at following detailed prompts and editing images through conversation.", strength:"Prompt precision", url:"https://openai.com/dall-e-3"},
+  {name:"Stable Diffusion", maker:"Stability AI", cat:"image", desc:"An open-weight image model that can run locally or through many third-party apps, popular for customization.", strength:"Open & customizable", url:"https://stability.ai"},
+  {name:"Adobe Firefly", maker:"Adobe", cat:"image", desc:"Image generation trained on licensed content, built directly into Photoshop and other Creative Cloud apps.", strength:"Creative Cloud fit", url:"https://firefly.adobe.com"},
+
+  {name:"Runway", maker:"Runway", cat:"video", desc:"A suite of AI video tools covering text-to-video generation, motion editing, and green-screen style effects.", strength:"Video editing suite", url:"https://runwayml.com"},
+  {name:"Sora", maker:"OpenAI", cat:"video", desc:"Text-to-video generator that produces short clips from written prompts or existing images.", strength:"Text-to-video", url:"https://openai.com/sora"},
+  {name:"Pika", maker:"Pika Labs", cat:"video", desc:"A fast, approachable text-to-video tool aimed at quick social-style clips and stylized effects.", strength:"Quick social clips", url:"https://pika.art"},
+  {name:"Luma Dream Machine", maker:"Luma AI", cat:"video", desc:"Generates short, physically plausible video clips from text or a still image, tuned for realistic motion.", strength:"Realistic motion", url:"https://lumalabs.ai"},
+
+  {name:"ElevenLabs", maker:"ElevenLabs", cat:"audio", desc:"High-fidelity text-to-speech and voice cloning, widely used for narration, dubbing, and voiceover work.", strength:"Realistic voice synthesis", url:"https://elevenlabs.io"},
+  {name:"Suno", maker:"Suno", cat:"audio", desc:"Generates full songs, vocals included, from a text description or a set of lyrics.", strength:"Full song generation", url:"https://suno.com"},
+  {name:"Udio", maker:"Udio", cat:"audio", desc:"Text-to-music generator focused on genre control and higher-fidelity instrumental output.", strength:"Genre-controlled music", url:"https://udio.com"},
+  {name:"Adobe Podcast", maker:"Adobe", cat:"audio", desc:"Cleans up recorded audio automatically, stripping background noise and echo from raw voice recordings.", strength:"Audio cleanup", url:"https://podcast.adobe.com"},
+
+  {name:"Notion AI", maker:"Notion", cat:"work", desc:"Writing and summarizing assistant built into Notion's docs and databases, drafting and rewriting in place.", strength:"In-doc writing help", url:"https://notion.so/product/ai"},
+  {name:"Gamma", maker:"Gamma", cat:"work", desc:"Turns a rough outline or prompt into a formatted slide deck or webpage in a few minutes.", strength:"Instant slide decks", url:"https://gamma.app"},
+  {name:"Otter.ai", maker:"Otter.ai", cat:"work", desc:"Joins meetings to transcribe them live and generate summaries, action items, and searchable notes.", strength:"Meeting transcription", url:"https://otter.ai"},
+  {name:"Zapier AI", maker:"Zapier", cat:"work", desc:"Lets you describe an automation in plain language and have it wired up across connected apps.", strength:"No-code automation", url:"https://zapier.com/ai"},
+];
+
+let activeCat = "all";
+let searchTerm = "";
+let sortMode = "default";
+
+const grid = document.getElementById('grid');
+const chipRow = document.getElementById('chipRow');
+const emptyState = document.getElementById('emptyState');
+const resultCount = document.getElementById('resultCount');
+
+function initials(name){
+  return name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+}
+
+function buildChips(){
+  const allChip = document.createElement('button');
+  allChip.className = 'chip active';
+  allChip.textContent = 'All';
+  allChip.dataset.cat = 'all';
+  chipRow.appendChild(allChip);
+
+  Object.entries(CATS).forEach(([key, val])=>{
+    const chip = document.createElement('button');
+    chip.className = 'chip';
+    chip.textContent = val.label;
+    chip.dataset.cat = key;
+    chipRow.appendChild(chip);
+  });
+
+  chipRow.addEventListener('click', (e)=>{
+    const btn = e.target.closest('.chip');
+    if(!btn) return;
+    activeCat = btn.dataset.cat;
+    [...chipRow.children].forEach(c=>c.classList.remove('active'));
+    btn.classList.add('active');
+    render();
+  });
+}
+
+function render(){
+  let list = TOOLS.filter(t=>{
+    const matchesCat = activeCat === 'all' || t.cat === activeCat;
+    const term = searchTerm.toLowerCase();
+    const matchesSearch = !term ||
+      t.name.toLowerCase().includes(term) ||
+      t.maker.toLowerCase().includes(term) ||
+      t.desc.toLowerCase().includes(term) ||
+      t.strength.toLowerCase().includes(term);
+    return matchesCat && matchesSearch;
+  });
+
+  if(sortMode === 'name'){
+    list = [...list].sort((a,b)=>a.name.localeCompare(b.name));
+  } else if(sortMode === 'maker'){
+    list = [...list].sort((a,b)=>a.maker.localeCompare(b.maker));
+  }
+
+  resultCount.textContent = list.length;
+  grid.innerHTML = '';
+
+  if(list.length === 0){
+    emptyState.style.display = 'block';
+    return;
+  }
+  emptyState.style.display = 'none';
+
+  list.forEach(t=>{
+    const c = CATS[t.cat];
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-top">
+        <div class="id-badge" style="background:${c.dim}; color:${c.color};">${initials(t.name)}</div>
+        <div class="tag-row">
+          <span class="cat-tag" style="background:${c.dim}; color:${c.color};">${c.label}</span>
+        </div>
+      </div>
+      <div>
+        <p class="tool-name">${t.name}</p>
+        <p class="tool-maker">${t.maker}</p>
+      </div>
+      <p class="desc">${t.desc}</p>
+      <div class="card-foot">
+        <span class="strength">${t.strength}</span>
+        <a class="visit-link" href="${t.url}" target="_blank" rel="noopener">Visit ↗</a>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+document.getElementById('searchInput').addEventListener('input', (e)=>{
+  searchTerm = e.target.value;
+  render();
+});
+document.getElementById('sortSelect').addEventListener('change', (e)=>{
+  sortMode = e.target.value;
+  render();
+});
+
+buildChips();
+render();
+</script>
+</body>
+</html>
